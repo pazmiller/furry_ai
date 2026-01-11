@@ -1,0 +1,335 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   RETRO-FUTURISTIC THEME - 复古未来风格
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --neon-cyan: #00d4e8;
+  --neon-teal: #00a8b5;
+  --neon-steel: #5a7a8a;
+  --neon-blue: #3d8bbd;
+  --accent-gray: #6b7b8a;
+  --dark-bg: #0d1117;
+  --dark-card: #161b22;
+  --grid-color: rgba(0, 212, 232, 0.08);
+}
+
+@layer base {
+  body {
+    font-family: 'Rajdhani', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--dark-bg);
+    color: #e0e0e0;
+  }
+}
+
+/* 复古网格背景 */
+.retro-grid-bg {
+  background:
+    linear-gradient(var(--dark-bg) 0%, transparent 100%),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(var(--grid-color) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  background-position: 0 0, -1px -1px, -1px -1px;
+}
+
+/* 霓虹发光效果 */
+.neon-glow {
+  text-shadow:
+    0 0 5px var(--neon-cyan),
+    0 0 10px var(--neon-cyan),
+    0 0 20px var(--neon-cyan),
+    0 0 40px var(--neon-cyan);
+}
+
+.neon-glow-accent {
+  text-shadow:
+    0 0 5px var(--accent-gray),
+    0 0 10px var(--accent-gray),
+    0 0 20px var(--neon-teal);
+}
+
+.neon-box {
+  box-shadow:
+    0 0 5px var(--neon-cyan),
+    0 0 10px rgba(0, 212, 232, 0.3),
+    inset 0 0 5px rgba(0, 212, 232, 0.05);
+  border: 1px solid var(--neon-cyan);
+}
+
+.neon-box-steel {
+  box-shadow:
+    0 0 5px var(--neon-steel),
+    0 0 10px var(--neon-steel),
+    inset 0 0 5px rgba(90, 122, 138, 0.1);
+  border: 1px solid var(--neon-steel);
+}
+
+/* 渐变边框 */
+.gradient-border {
+  position: relative;
+  background: var(--dark-card);
+  border-radius: 12px;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, var(--accent-gray), var(--neon-cyan), var(--neon-teal), var(--accent-gray));
+  border-radius: 14px;
+  z-index: -1;
+  animation: borderRotate 4s linear infinite;
+  background-size: 300% 300%;
+}
+
+@keyframes borderRotate {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 扫描线效果 */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(0deg,
+      rgba(0, 0, 0, 0.1),
+      rgba(0, 0, 0, 0.1) 1px,
+      transparent 1px,
+      transparent 2px);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* 霓虹按钮 */
+.neon-button {
+  background: linear-gradient(135deg, var(--accent-gray), var(--neon-cyan));
+  color: #0d1117;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.neon-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent);
+  transition: left 0.5s ease;
+}
+
+.neon-button:hover::before {
+  left: 100%;
+}
+
+.neon-button:hover {
+  box-shadow:
+    0 0 20px var(--neon-cyan),
+    0 0 40px var(--neon-cyan),
+    0 0 60px var(--neon-cyan);
+  transform: translateY(-2px);
+}
+
+/* 卡片样式 */
+.retro-card {
+  background: linear-gradient(145deg, rgba(18, 18, 26, 0.9), rgba(10, 10, 15, 0.95));
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.retro-card:hover {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 30px rgba(0, 245, 255, 0.15);
+}
+
+/* 标题字体 */
+.retro-title {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--accent-gray), var(--neon-cyan), var(--neon-teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 3s ease infinite;
+  background-size: 200% 200%;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 加载动画 - 赛博风格 */
+.cyber-loader {
+  width: 60px;
+  height: 60px;
+  border: 3px solid transparent;
+  border-top-color: var(--neon-cyan);
+  border-right-color: var(--accent-gray);
+  border-radius: 50%;
+  animation: cyberSpin 1s linear infinite;
+  position: relative;
+}
+
+.cyber-loader::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 3px solid transparent;
+  border-bottom-color: var(--neon-teal);
+  border-left-color: var(--neon-blue);
+  border-radius: 50%;
+  animation: cyberSpin 0.5s linear reverse infinite;
+}
+
+@keyframes cyberSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 脉冲动画 */
+.pulse-neon {
+  animation: pulseNeon 2s ease-in-out infinite;
+}
+
+@keyframes pulseNeon {
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px var(--neon-cyan), 0 0 10px var(--neon-cyan);
+    opacity: 1;
+  }
+
+  50% {
+    box-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-cyan);
+    opacity: 0.8;
+  }
+}
+
+/* 浮动动画 */
+@layer utilities {
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* 滚动条 - 赛博风格 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-bg);
+  border-left: 1px solid rgba(0, 245, 255, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-gray), var(--neon-cyan));
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--neon-cyan), var(--neon-teal));
+  box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* 拖拽区域 */
+.drop-zone {
+  border: 2px dashed rgba(0, 245, 255, 0.4);
+  background: rgba(0, 245, 255, 0.02);
+  transition: all 0.3s ease;
+}
+
+.drop-zone:hover,
+.drop-zone.active {
+  border-color: var(--neon-cyan);
+  background: rgba(0, 245, 255, 0.08);
+  box-shadow:
+    inset 0 0 30px rgba(0, 245, 255, 0.1),
+    0 0 20px rgba(0, 245, 255, 0.2);
+}
+
+/* 图片容器 */
+.image-frame {
+  border: 2px solid var(--neon-cyan);
+  box-shadow:
+    0 0 10px rgba(0, 245, 255, 0.3),
+    inset 0 0 20px rgba(0, 245, 255, 0.1);
+  position: relative;
+}
+
+.image-frame::before,
+.image-frame::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--neon-teal);
+}
+
+.image-frame::before {
+  top: -5px;
+  left: -5px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.image-frame::after {
+  bottom: -5px;
+  right: -5px;
+  border-left: none;
+  border-top: none;
+}

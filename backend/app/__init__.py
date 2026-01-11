@@ -1,0 +1,1 @@
+# Fursuit Advisor App Module
